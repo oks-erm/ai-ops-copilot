@@ -1,6 +1,6 @@
 .PHONY: install setup start stop servers orchestrator pull-model clean help
 
-PYTHON   := python3
+PYTHON   := python3.11
 VENV     := .venv
 PIP      := $(VENV)/bin/pip
 PY       := $(VENV)/bin/python
