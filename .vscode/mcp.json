@@ -1,0 +1,16 @@
+{
+  "servers": {
+    "ai-ops-memory-mcp": {
+      "type": "sse",
+      "url": "http://localhost:8006/sse"
+    },
+    "ai-ops-filesystem-mcp": {
+      "type": "sse",
+      "url": "http://localhost:8001/sse"
+    },
+    "ai-ops-git-mcp": {
+      "type": "sse",
+      "url": "http://localhost:8002/sse"
+    }
+  }
+}

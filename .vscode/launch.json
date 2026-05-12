@@ -1,0 +1,71 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Orchestrator",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "uvicorn",
+      "args": ["orchestrator.main:app", "--reload", "--port", "8000"],
+      "env": { "PYTHONPATH": "${workspaceFolder}" },
+      "cwd": "${workspaceFolder}"
+    },
+    {
+      "name": "MCP: Filesystem",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "mcp_servers.filesystem.server",
+      "cwd": "${workspaceFolder}",
+      "env": { "PYTHONPATH": "${workspaceFolder}" }
+    },
+    {
+      "name": "MCP: Git",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "mcp_servers.git.server",
+      "cwd": "${workspaceFolder}",
+      "env": { "PYTHONPATH": "${workspaceFolder}" }
+    },
+    {
+      "name": "MCP: Database",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "mcp_servers.database.server",
+      "cwd": "${workspaceFolder}",
+      "env": { "PYTHONPATH": "${workspaceFolder}" }
+    },
+    {
+      "name": "MCP: Terminal",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "mcp_servers.terminal.server",
+      "cwd": "${workspaceFolder}",
+      "env": { "PYTHONPATH": "${workspaceFolder}" }
+    },
+    {
+      "name": "MCP: Tasks",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "mcp_servers.tasks.server",
+      "cwd": "${workspaceFolder}",
+      "env": { "PYTHONPATH": "${workspaceFolder}" }
+    },
+    {
+      "name": "MCP: Memory",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "mcp_servers.memory.server",
+      "cwd": "${workspaceFolder}",
+      "env": { "PYTHONPATH": "${workspaceFolder}" }
+    }
+  ],
+  "compounds": [
+    {
+      "name": "All MCP Servers",
+      "configurations": [
+        "MCP: Filesystem", "MCP: Git", "MCP: Database",
+        "MCP: Terminal", "MCP: Tasks", "MCP: Memory"
+      ]
+    }
+  ]
+}

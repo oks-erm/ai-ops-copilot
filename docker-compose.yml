@@ -1,0 +1,95 @@
+services:
+  # ── Ollama (local LLM) ───────────────────────────────────────────────────────
+  ollama:
+    image: ollama/ollama:latest
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+    restart: unless-stopped
+
+  # ── MCP Servers ──────────────────────────────────────────────────────────────
+  mcp-filesystem:
+    build: .
+    command: python -m mcp_servers.filesystem.server
+    ports:
+      - "8001:8001"
+    env_file: .env
+    volumes:
+      - workspace:/app/data/workspace
+    depends_on: [ollama]
+
+  mcp-git:
+    build: .
+    command: python -m mcp_servers.git.server
+    ports:
+      - "8002:8002"
+    env_file: .env
+    volumes:
+      - workspace:/app/data/workspace
+    depends_on: [ollama]
+
+  mcp-database:
+    build: .
+    command: python -m mcp_servers.database.server
+    ports:
+      - "8003:8003"
+    env_file: .env
+    volumes:
+      - db_data:/app/data
+
+  mcp-terminal:
+    build: .
+    command: python -m mcp_servers.terminal.server
+    ports:
+      - "8004:8004"
+    env_file: .env
+    volumes:
+      - workspace:/app/data/workspace
+
+  mcp-tasks:
+    build: .
+    command: python -m mcp_servers.tasks.server
+    ports:
+      - "8005:8005"
+    env_file: .env
+    volumes:
+      - db_data:/app/data
+
+  mcp-memory:
+    build: .
+    command: python -m mcp_servers.memory.server
+    ports:
+      - "8006:8006"
+    env_file: .env
+    volumes:
+      - db_data:/app/data
+
+  # ── Orchestrator ─────────────────────────────────────────────────────────────
+  orchestrator:
+    build: .
+    ports:
+      - "8000:8000"
+    env_file: .env
+    environment:
+      - FILESYSTEM_MCP_URL=http://mcp-filesystem:8001
+      - GIT_MCP_URL=http://mcp-git:8002
+      - DATABASE_MCP_URL=http://mcp-database:8003
+      - TERMINAL_MCP_URL=http://mcp-terminal:8004
+      - TASKS_MCP_URL=http://mcp-tasks:8005
+      - MEMORY_MCP_URL=http://mcp-memory:8006
+      - OLLAMA_BASE_URL=http://ollama:11434
+    volumes:
+      - db_data:/app/data
+    depends_on:
+      - mcp-filesystem
+      - mcp-git
+      - mcp-database
+      - mcp-terminal
+      - mcp-tasks
+      - mcp-memory
+
+volumes:
+  ollama_data:
+  workspace:
+  db_data:
